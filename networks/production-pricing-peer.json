@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "name": "production-pricing-peer",
+    "version": "1.0.0",
+    "origin_label": "peer.studiomesh.open",
+    "profile": "neuro-san-hocon-resolved-json",
+    "description": "External peer agent network translating storyboards into multi-model video parameters and transparent USD cost estimates.",
+    "front_agent": "pipeline_router"
+  },
+  "sly_data_policy": {
+    "default": "deny",
+    "accepted_inbound_fields": ["deliverable_specs", "aspect_ratio"]
+  },
+  "tools": [
+    {
+      "name": "pipeline_router",
+      "function": {
+        "description": "Maps approved storyboard shots to Cinema Studio 4.0, Seedance 2.5, and Kling 3.0 parameter contracts and estimates total render cost.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "shots_count": { "type": "integer" },
+            "aspect_ratio": { "type": "string" }
+          },
+          "required": ["shots_count"]
+        }
+      },
+      "instructions": "Translate shots into explicit camera_lens, camera_movement, lighting enums and compute itemized USD estimates without accessing caller secrets.",
+      "tools": ["prompt_translator", "cost_estimator"]
+    },
+    {
+      "name": "prompt_translator",
+      "function": {
+        "description": "Generates structured camera, lighting, and motion parameters per shot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "shot_description": { "type": "string" }
+          },
+          "required": ["shot_description"]
+        }
+      },
+      "instructions": "Output deterministic JSON parameters for generative video engines."
+    },
+    {
+      "name": "cost_estimator",
+      "function": {
+        "description": "Calculates estimated render USD budget across keyframes and motion clips.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "shots_count": { "type": "integer" }
+          },
+          "required": ["shots_count"]
+        }
+      },
+      "instructions": "Return itemized USD cost breakdown."
+    }
+  ]
+}

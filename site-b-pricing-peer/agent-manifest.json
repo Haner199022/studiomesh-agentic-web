@@ -1,0 +1,22 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp",
+  "site_name": "StudioMesh Site B — Peer Video Pipeline & Pricing Network",
+  "origin_role": "peer_provider",
+  "cors_enabled": true,
+  "peer_policy": {
+    "accept_cross_origin_callers": true,
+    "sly_data_default": "deny",
+    "accepted_inbound_fields": ["deliverable_specs", "aspect_ratio"]
+  },
+  "networks": [
+    {
+      "id": "production-pricing-peer",
+      "name": "Peer Video Pipeline & Pricing Estimator",
+      "front_agent": "pipeline_router",
+      "definition_url": "./networks/production-pricing-peer.json",
+      "format": "neuro-san-json",
+      "description": "Independent peer agent site loaded dynamically over CORS into a caller browser runtime upon visitor approval."
+    }
+  ]
+}

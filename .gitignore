@@ -1,0 +1,6 @@
+.DS_Store
+.hyperframes/
+demo-video/
+*.mp4
+__pycache__/
+*.pyc

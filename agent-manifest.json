@@ -1,0 +1,45 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp",
+  "site_name": "StudioMesh — Open Agentic Creative Production Web",
+  "description": "Portable browser-executed multi-agent creative studio demonstrating Neuro SAN declarative networks, cross-site peer consent, and sly_data deny-by-default privacy boundaries.",
+  "cors_enabled": true,
+  "default_inference": {
+    "mode": "sandbox_or_byok",
+    "recommended_router": "https://api.openai.com/v1",
+    "otari_compatible": true,
+    "allow_visitor_byok": true
+  },
+  "peer_policy": {
+    "require_explicit_user_consent": true,
+    "sly_data_default": "deny",
+    "allowed_peer_origins": [
+      "self",
+      "http://localhost:8091",
+      "http://127.0.0.1:8091",
+      "https://haner199022.github.io",
+      "https://peer.studiomesh.open"
+    ]
+  },
+  "networks": [
+    {
+      "id": "creative-director-studio",
+      "name": "StudioMesh Creative Director Network",
+      "front_agent": "director_orchestrator",
+      "definition_url": "./site-a-director/networks/creative-director.json",
+      "format": "neuro-san-json",
+      "description": "Transforms short creative briefs into shot-by-shot storyboards, visual lookdev specs, and brand-compliance checks directly in the browser.",
+      "peer_links": {
+        "production_pricing_peer": "./site-b-pricing-peer/agent-manifest.json"
+      }
+    },
+    {
+      "id": "production-pricing-peer",
+      "name": "Peer Video Pipeline & Pricing Estimator",
+      "front_agent": "pipeline_router",
+      "definition_url": "./site-b-pricing-peer/networks/production-pricing-peer.json",
+      "format": "neuro-san-json",
+      "description": "Independent peer agent network loaded upon visitor consent to translate storyboards into multi-model video parameters and compute USD cost estimates."
+    }
+  ]
+}

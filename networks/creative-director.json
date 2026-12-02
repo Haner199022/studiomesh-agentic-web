@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "name": "creative-director-studio",
+    "version": "1.0.0",
+    "profile": "neuro-san-hocon-resolved-json",
+    "description": "Client-side multi-agent creative direction network for commercial video & motion graphics.",
+    "front_agent": "director_orchestrator"
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0.4,
+    "byok_override_allowed": true
+  },
+  "sly_data_policy": {
+    "default": "deny",
+    "internal_allow": ["client_budget_cap", "brand_guidelines", "deliverable_specs"],
+    "cross_site_allow": ["deliverable_specs", "aspect_ratio"]
+  },
+  "tools": [
+    {
+      "name": "director_orchestrator",
+      "function": {
+        "description": "Front agent that receives a creative brief, delegates structured breakdown to specialist sub-agents, and optionally invokes the external production_pricing_peer upon explicit user consent.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "brief": { "type": "string", "description": "Short creative brief from the visitor" },
+            "target_platform": { "type": "string", "enum": ["YouTube 16:9", "TikTok/Reels 9:16", "Dual Cut"] }
+          },
+          "required": ["brief"]
+        }
+      },
+      "instructions": "Coordinate brief_decoder, storyboard_architect, and compliance_auditor to produce a production-ready visual plan. Never leak private sly_data fields (client_budget_cap, api_keys) to external peers. Request user approval before invoking peer://production_pricing_peer.",
+      "tools": ["brief_decoder", "storyboard_architect", "compliance_auditor", "site_action:export_production_pack", "peer:production_pricing_peer"]
+    },
+    {
+      "name": "brief_decoder",
+      "function": {
+        "description": "Extracts hook, target audience, single worked narrative example, and core product claims from raw briefs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "brief": { "type": "string" }
+          },
+          "required": ["brief"]
+        }
+      },
+      "instructions": "Return concise JSON with hook, protagonist, core_claims, and visual_tone."
+    },
+    {
+      "name": "storyboard_architect",
+      "function": {
+        "description": "Converts decoded intent into a timed beat-by-beat visual shot list with camera moves, lighting, and sound cues.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "core_claims": { "type": "array", "items": { "type": "string" } },
+            "duration_sec": { "type": "integer", "default": 45 }
+          },
+          "required": ["core_claims"]
+        }
+      },
+      "instructions": "Build a 4-beat storyboard with concrete camera, light, and audio timing."
+    },
+    {
+      "name": "compliance_auditor",
+      "function": {
+        "description": "Audits claims for factual accuracy, disclaimers, and forbidden exaggerations before publishing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "storyboard_summary": { "type": "string" }
+          },
+          "required": ["storyboard_summary"]
+        }
+      },
+      "instructions": "Flag missing disclosures, unverified statistics, or brand violations."
+    }
+  ]
+}

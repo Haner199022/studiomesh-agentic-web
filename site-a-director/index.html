@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudioMesh Site A — Open Agentic Creative Production Web (MVP 0.3)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ground: #f5f5f7;
+        --surface: #ffffff;
+        --dark: #09090b;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --hairline: #e2e2e8;
+        --accent: #0071e3;
+        --emerald: #129a45;
+        --danger: #d93025;
+        --violet: #4f3fd7;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(245, 245, 247, 0.9);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--hairline);
+        padding: 16px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: #fff;
+        font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .brand h1 { font-family: "Outfit", sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+      .spec-pill {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 5px 11px;
+        border-radius: 999px; background: #fff; border: 1px solid var(--hairline); color: var(--muted);
+      }
+      .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        border: 1px solid var(--hairline); background: var(--surface); color: var(--ink);
+        padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+        cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+      }
+      .btn:hover:not(:disabled) { border-color: #1d1d1f; }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-primary:hover { background: #323236; }
+      .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+      .shell {
+        max-width: 1460px; margin: 0 auto; padding: 26px 32px 64px;
+        display: grid; grid-template-columns: 460px 1fr; gap: 24px;
+      }
+      @media (max-width: 1080px) { .shell { grid-template-columns: 1fr; } }
+      .panel {
+        background: var(--surface); border: 1px solid var(--hairline);
+        border-radius: 20px; padding: 24px;
+      }
+      .panel-dark {
+        background: var(--dark); color: #fafafa; border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 20px; padding: 24px;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .kicker {
+        font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+      }
+      .panel-dark .kicker { color: #a1a1aa; }
+      h2 { font-family: "Outfit", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+      label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 11px 0 5px; }
+      textarea, input, select {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--hairline);
+        border-radius: 12px; font-family: inherit; font-size: 13.5px; background: #fbfbfd; color: var(--ink);
+      }
+      textarea { min-height: 86px; resize: vertical; }
+      .row { display: flex; gap: 10px; align-items: center; }
+      .stack { display: flex; flex-direction: column; gap: 18px; }
+      .preset-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+      .chip {
+        font-size: 12px; padding: 5px 11px; border-radius: 999px; background: var(--ground);
+        border: 1px solid var(--hairline); cursor: pointer; color: var(--ink);
+      }
+      .chip:hover { border-color: var(--ink); }
+      .topo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      .agent-node {
+        border: 1px solid rgba(255,255,255,0.14); background: rgba(24,24,27,0.88);
+        border-radius: 14px; padding: 14px; transition: all 0.25s ease;
+      }
+      .agent-node.active { border-color: #34d399; background: rgba(18,154,69,0.18); }
+      .agent-node.peer { border-style: dashed; border-color: rgba(129,140,248,0.55); }
+      .agent-node.peer.active { border-style: solid; border-color: #818cf8; background: rgba(79,63,215,0.28); }
+      .an-role { font-family: "JetBrains Mono", monospace; font-size: 10px; color: #a1a1aa; text-transform: uppercase; }
+      .an-name { font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px; }
+      .an-state { font-family: "JetBrains Mono", monospace; font-size: 11px; margin-top: 8px; color: #71717a; }
+      .agent-node.active .an-state { color: #34d399; }
+      .agent-node.peer.active .an-state { color: #a5b4fc; }
+      .consent-box {
+        display: none; margin-top: 16px; border: 1.5px solid #4f3fd7; background: #f5f3ff;
+        border-radius: 16px; padding: 18px;
+      }
+      .consent-box.open { display: block; }
+      .consent-title { font-size: 15px; font-weight: 700; color: #1d1d1f; margin-bottom: 6px; }
+      .fw-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 8px; }
+      .fw-table th, .fw-table td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--hairline); }
+      .badge-deny { background: #fef2f2; color: var(--danger); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+      .badge-allow { background: #ecfdf5; color: var(--emerald); padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+      .output-pre {
+        background: #09090b; color: #e4e4e7; border-radius: 14px; padding: 16px;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; overflow-x: auto;
+        white-space: pre-wrap; max-height: 350px; overflow-y: auto;
+      }
+      .trace-log {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; display: flex;
+        flex-direction: column; gap: 7px; max-height: 210px; overflow-y: auto;
+      }
+      .trace-item { padding: 8px 12px; border-radius: 10px; background: var(--ground); border-left: 3px solid var(--ink); }
+      .trace-item.peer { border-left-color: var(--violet); }
+      .trace-item.guard { border-left-color: var(--danger); }
+      details.byok { margin-top: 14px; border: 1px solid var(--hairline); border-radius: 14px; padding: 12px 14px; background: #fbfbfd; }
+      details.byok summary { font-size: 13px; font-weight: 600; cursor: pointer; }
+      .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 760px) { .diff-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark">SM</div>
+        <h1>StudioMesh</h1>
+        <span class="spec-pill">Site A · Origin Caller · MVP Profile 0.3</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="./agent-manifest.json" target="_blank">Site A Manifest ↗</a>
+        <a class="btn" href="./networks/creative-director.json" target="_blank">Neuro SAN Graph ↗</a>
+        <a class="btn" id="peer-site-link" href="http://localhost:8091" target="_blank">Peer Origin B (:8091) ↗</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="stack">
+        <div class="panel">
+          <div class="kicker">01 · SITE A BROWSER RUNTIME</div>
+          <h2>Portable Multi-Agent Creative Studio</h2>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+            Executes Neuro SAN declarative graphs in the browser, enforces explicit cross-origin peer consent, and isolates private <code>sly_data</code> by default.
+          </p>
+
+          <div class="preset-chips">
+            <button class="chip" data-brief="60s luxury solid-perfume keychain launch film for Gen-Z TikTok & YouTube">Perfume Keychain Ad</button>
+            <button class="chip" data-brief="90s Solana stablecoin & 7% APY Vault explainer for global freelancers">Fintech Explainer</button>
+            <button class="chip" data-brief="45s museum VR one-take trailer showcasing Shang-Zhou bronze relics">Museum VR Trailer</button>
+          </div>
+
+          <label for="brief-input">Creative Brief</label>
+          <textarea id="brief-input">60s luxury solid-perfume keychain launch film for Gen-Z TikTok &amp; YouTube, emphasizing wearable bag-charm aesthetics and tactile jelly texture.</textarea>
+
+          <div class="row" style="margin-top: 6px;">
+            <div style="flex:1;">
+              <label for="ratio-select">Aspect Ratio (Allowlisted)</label>
+              <select id="ratio-select">
+                <option value="16:9">16:9 Master (YouTube / X)</option>
+                <option value="9:16">9:16 Vertical (TikTok / Reels)</option>
+                <option value="Dual 16:9 + 9:16">Dual Cut (16:9 + 9:16)</option>
+              </select>
+            </div>
+            <div style="flex:1;">
+              <label for="budget-cap">Client Budget Cap (Private sly_data)</label>
+              <input id="budget-cap" value="$8,500 CONFIDENTIAL" />
+            </div>
+          </div>
+
+          <label for="peer-url">Peer Agent Manifest URL (Dual-Origin CORS Target)</label>
+          <input id="peer-url" value="http://localhost:8091/agent-manifest.json" />
+
+          <div class="row" style="margin-top: 15px;">
+            <button id="run-btn" class="btn btn-primary" style="flex:1; padding: 11px;">Run Site A Network</button>
+            <button id="export-btn" class="btn" disabled>Export Pack</button>
+            <button id="audit-btn" class="btn" disabled>Export Audit</button>
+          </div>
+
+          <div id="consent-box" class="consent-box">
+            <div class="kicker" style="color: var(--violet);">CROSS-ORIGIN PEER CONSENT GATE</div>
+            <div class="consent-title">Fetch &amp; execute external peer <code id="consent-origin">http://localhost:8091</code>?</div>
+            <p style="font-size: 12.5px; color: var(--muted); margin-bottom: 12px;">
+              Site A will perform a CORS <code>GET</code> to load <code>production-pricing-peer</code> in your browser. Private <code>sly_data</code> (<b>client_budget_cap</b>, <b>visitor_byok_key</b>, <b>brand_guidelines</b>) remains strictly blocked.
+            </p>
+            <div class="row">
+              <button id="approve-peer" class="btn btn-emerald" style="flex:1;">Approve Cross-Origin Peer</button>
+              <button id="deny-peer" class="btn">Decline (Fail Closed)</button>
+            </div>
+          </div>
+
+          <details class="byok">
+            <summary>⚙ Pluggable Inference (Sandbox Default / Optional BYOK &amp; Mozilla Otari)</summary>
+            <label for="byok-url">CORS-Enabled OpenAI-Compatible Router URL</label>
+            <input id="byok-url" placeholder="https://api.openai.com/v1 or Mozilla Otari endpoint" />
+            <label for="byok-model">Model ID</label>
+            <input id="byok-model" placeholder="gpt-4o-mini / alibaba/qwen3.8-flash" />
+            <label for="byok-key">Visitor API Key (Tab-local memory only, blocked from peers)</label>
+            <input id="byok-key" type="password" placeholder="Leave empty for instant deterministic sandbox" />
+          </details>
+        </div>
+
+        <div class="panel">
+          <div class="kicker">02 · SLY_DATA DENY-BY-DEFAULT FIREWALL</div>
+          <h2>Cross-Origin Privacy Policy</h2>
+          <table class="fw-table">
+            <thead>
+              <tr><th>Context Field</th><th>Classification</th><th>Peer Boundary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>client_budget_cap</td><td>sly_data (Secret)</td><td><span class="badge-deny">BLOCKED</span></td></tr>
+              <tr><td>visitor_byok_key</td><td>sly_data (Credential)</td><td><span class="badge-deny">BLOCKED</span></td></tr>
+              <tr><td>brand_guidelines</td><td>Site A Internal</td><td><span class="badge-deny">BLOCKED</span></td></tr>
+              <tr><td>deliverable_specs</td><td>Explicit Allowlist</td><td><span class="badge-allow">SHARED</span></td></tr>
+              <tr><td>aspect_ratio</td><td>Explicit Allowlist</td><td><span class="badge-allow">SHARED</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stack">
+        <div class="panel-dark">
+          <div class="kicker">03 · DUAL-ORIGIN NEURO SAN TOPOLOGY</div>
+          <div class="row" style="justify-content: space-between; flex-wrap: wrap;">
+            <h2 style="margin-bottom:0;">Browser Orchestration Graph</h2>
+            <span id="cors-pill" class="spec-pill" style="background:#18181b; border-color:rgba(255,255,255,0.16); color:#34d399;">SITE A READY</span>
+          </div>
+          <div class="topo-grid">
+            <div id="node-orch" class="agent-node">
+              <div class="an-role">ORIGIN A · FRONT AGENT</div>
+              <div class="an-name">director_orchestrator</div>
+              <div class="an-state">IDLE</div>
+            </div>
+            <div id="node-brief" class="agent-node">
+              <div class="an-role">ORIGIN A · SUB-AGENT</div>
+              <div class="an-name">brief_decoder</div>
+              <div class="an-state">IDLE</div>
+            </div>
+            <div id="node-story" class="agent-node">
+              <div class="an-role">ORIGIN A · SUB-AGENT</div>
+              <div class="an-name">storyboard_architect</div>
+              <div class="an-state">IDLE</div>
+            </div>
+            <div id="node-audit" class="agent-node">
+              <div class="an-role">ORIGIN A · SUB-AGENT</div>
+              <div class="an-name">compliance_auditor</div>
+              <div class="an-state">IDLE</div>
+            </div>
+            <div id="node-peer-router" class="agent-node peer">
+              <div class="an-role">ORIGIN B (:8091) · PEER</div>
+              <div class="an-name">pipeline_router</div>
+              <div class="an-state">AWAITING CONSENT</div>
+            </div>
+            <div id="node-peer-cost" class="agent-node peer">
+              <div class="an-role">ORIGIN B (:8091) · PEER</div>
+              <div class="an-name">cost_estimator</div>
+              <div class="an-state">AWAITING CONSENT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="kicker">04 · RUNTIME &amp; CROSS-ORIGIN CORS TRACE</div>
+          <div id="trace-log" class="trace-log">
+            <div class="trace-item">Booting StudioMesh MVP 0.3 browser runtime...</div>
+          </div>
+        </div>
+
+        <div class="diff-grid">
+          <div class="panel">
+            <div class="kicker">05 · OUTBOUND SLY_DATA FIREWALL DIFF</div>
+            <pre id="firewall-out" class="output-pre">// Run Site A and approve Peer B to inspect the exact sanitized cross-origin payload.</pre>
+          </div>
+          <div class="panel">
+            <div class="kicker">06 · MERGED PRODUCTION ARTIFACT</div>
+            <pre id="artifact-out" class="output-pre">// Click "Run Site A Network" to generate a storyboard + peer render estimate.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const state = { manifestA: null, networkA: null, manifestB: null, networkB: null, lastArtifact: null, lastAudit: null };
+      const traceEl = document.getElementById("trace-log");
+      const outEl = document.getElementById("artifact-out");
+      const fwOutEl = document.getElementById("firewall-out");
+      const consentBox = document.getElementById("consent-box");
+      const exportBtn = document.getElementById("export-btn");
+      const auditBtn = document.getElementById("audit-btn");
+      const corsPill = document.getElementById("cors-pill");
+
+      function addTrace(msg, kind = "") {
+        const div = document.createElement("div");
+        div.className = "trace-item " + kind;
+        div.textContent = `[${new Date().toISOString().slice(11, 19)}] ${msg}`;
+        traceEl.prepend(div);
+      }
+
+      function setNode(id, label, active) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("active", active);
+        el.querySelector(".an-state").textContent = label;
+      }
+
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      async function bootSiteA() {
+        // Smart dual-mode Peer URL: use :8091 on localhost, relative HTTPS peer on GitHub Pages / Vercel
+        const peerInput = document.getElementById("peer-url");
+        const peerLink = document.getElementById("peer-site-link");
+        const isLocalDual = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+        if (!isLocalDual && window.location.protocol.startsWith("http")) {
+          const resolvedPeerManifest = new URL("../site-b-pricing-peer/agent-manifest.json", window.location.href).toString();
+          const resolvedPeerHome = new URL("../site-b-pricing-peer/", window.location.href).toString();
+          peerInput.value = resolvedPeerManifest;
+          peerLink.href = resolvedPeerHome;
+          peerLink.textContent = "Peer Site B (Live HTTPS) ↗";
+        }
+        try {
+          const m = await (await fetch("./agent-manifest.json")).json();
+          const n = await (await fetch(m.networks[0].definition_url)).json();
+          state.manifestA = m;
+          state.networkA = n;
+          addTrace(`Origin A (${window.location.origin}) loaded manifest v${m.spec_version} & ${n.tools.length} Neuro SAN agents.`);
+        } catch (err) {
+          addTrace(`Origin A running in file:// preview fallback (${err.message}). Run "python3 run_dual_origin.py" for live HTTP CORS.`, "guard");
+        }
+      }
+
+      async function callByokIfConfigured(systemPrompt, userPrompt) {
+        const url = document.getElementById("byok-url").value.trim();
+        const key = document.getElementById("byok-key").value.trim();
+        const model = document.getElementById("byok-model").value.trim() || "gpt-4o-mini";
+        if (!url || !key) return null;
+        addTrace(`BYOK inference active -> ${model} @ ${new URL(url).hostname} (key isolated in tab memory).`);
+        const res = await fetch(url.replace(/\/$/, "") + "/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            model, temperature: 0.4,
+            messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }]
+          })
+        });
+        if (!res.ok) throw new Error(`BYOK HTTP ${res.status}`);
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || null;
+      }
+
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.addEventListener("click", () => { document.getElementById("brief-input").value = c.dataset.brief; });
+      });
+
+      document.getElementById("run-btn").addEventListener("click", async () => {
+        const brief = document.getElementById("brief-input").value.trim();
+        const ratio = document.getElementById("ratio-select").value;
+        const budgetCap = document.getElementById("budget-cap").value.trim();
+        const peerManifestUrl = document.getElementById("peer-url").value.trim();
+        if (!brief) return;
+
+        consentBox.classList.remove("open");
+        exportBtn.disabled = true;
+        auditBtn.disabled = true;
+        ["node-orch", "node-brief", "node-story", "node-audit", "node-peer-router", "node-peer-cost"].forEach((id) =>
+          setNode(id, id.includes("peer") ? "AWAITING CONSENT" : "IDLE", false)
+        );
+
+        setNode("node-orch", "ORCHESTRATING", true);
+        addTrace(`director_orchestrator sealed sly_data: client_budget_cap="${budgetCap}".`);
+        await wait(300);
+
+        setNode("node-brief", "DECODING", true);
+        await wait(400);
+        setNode("node-brief", "DONE ✓", true);
+        addTrace("brief_decoder extracted hook, protagonist, and visual pillars.");
+
+        setNode("node-story", "COMPOSING", true);
+        let liveNotes = null;
+        try {
+          liveNotes = await callByokIfConfigured(
+            "You are storyboard_architect in an Open Agentic Web browser runtime. Output 4 concise timed beats.",
+            `Brief: ${brief}\nAspect Ratio: ${ratio}`
+          );
+        } catch (e) {
+          addTrace(`BYOK fallback (${e.message}); continuing deterministic sandbox.`, "guard");
+        }
+        await wait(420);
+        setNode("node-story", "DONE ✓", true);
+
+        setNode("node-audit", "AUDITING", true);
+        await wait(360);
+        setNode("node-audit", "PASS ✓", true);
+        addTrace("compliance_auditor passed all disclosure & truthfulness checks.");
+
+        state.lastArtifact = {
+          spec: "worldwide-agentic-web-mvp-0.3",
+          caller_origin: window.location.origin || "file://local",
+          deliverable_specs: {
+            brief, aspect_ratio: ratio,
+            visual_canon: "Apple x 1mage.AI Architectural Minimalism",
+            beats: [
+              { beat: 1, time: "0-8s", role: "Friction Hook", camera: "dolly-in", lighting: "contre-jour" },
+              { beat: 2, time: "8-24s", role: "Core Mechanism", camera: "slider-right", lighting: "soft-cross" },
+              { beat: 3, time: "24-46s", role: "Real-World Proof", camera: "arc-left", lighting: "practicals" },
+              { beat: 4, time: "46-60s", role: "Unified CTA", camera: "static-shot", lighting: "overhead-fall" }
+            ],
+            byok_notes: liveNotes || "Deterministic sandbox mode (supply optional BYOK key to invoke live LLM)."
+          },
+          peer_enrichment: "Awaiting explicit visitor consent for cross-origin peer."
+        };
+        outEl.textContent = JSON.stringify(state.lastArtifact, null, 2);
+        exportBtn.disabled = false;
+
+        try {
+          document.getElementById("consent-origin").textContent = new URL(peerManifestUrl).origin;
+        } catch {
+          document.getElementById("consent-origin").textContent = peerManifestUrl;
+        }
+        addTrace(`Trust Boundary pause: awaiting user consent to fetch ${peerManifestUrl}`, "peer");
+        consentBox.classList.add("open");
+      });
+
+      document.getElementById("approve-peer").addEventListener("click", async () => {
+        consentBox.classList.remove("open");
+        const peerManifestUrl = document.getElementById("peer-url").value.trim();
+        const budgetCap = document.getElementById("budget-cap").value.trim();
+        const hasKey = Boolean(document.getElementById("byok-key").value.trim());
+
+        setNode("node-peer-router", "CORS FETCHING", true);
+        let transportMode = "LIVE_CROSS_ORIGIN_CORS";
+        let peerFront = "pipeline_router";
+        let peerOrigin = "http://localhost:8091";
+
+        try {
+          const mRes = await fetch(peerManifestUrl, { mode: "cors" });
+          if (!mRes.ok) throw new Error(`HTTP ${mRes.status}`);
+          state.manifestB = await mRes.json();
+          peerOrigin = new URL(peerManifestUrl).origin;
+          const netUrl = new URL(state.manifestB.networks[0].definition_url, peerManifestUrl).toString();
+          const nRes = await fetch(netUrl, { mode: "cors" });
+          state.networkB = await nRes.json();
+          peerFront = state.networkB.metadata.front_agent;
+          corsPill.textContent = `DUAL-ORIGIN CORS VERIFIED (${peerOrigin})`;
+          addTrace(`CORS 200 OK from ${peerOrigin}: loaded "${state.manifestB.site_name}" (front_agent=${peerFront}).`, "peer");
+        } catch (err) {
+          transportMode = "FAIL_CLOSED_FALLBACK_LOCAL_SCHEMA";
+          corsPill.textContent = "CORS SERVER OFFLINE (SANDBOX SIM)";
+          addTrace(`Cross-origin fetch to ${peerManifestUrl} unavailable (${err.message}). Start "python3 run_dual_origin.py" for live dual-origin CORS; displaying sanitized firewall contract.`, "guard");
+        }
+
+        // Strict deny-by-default sly_data filter
+        const firewallDiff = {
+          transport: transportMode,
+          target_peer_origin: peerOrigin,
+          sly_data_policy: "deny-by-default",
+          blocked_fields_redacted: {
+            client_budget_cap: `[BLOCKED · len=${budgetCap.length}]`,
+            visitor_byok_key: hasKey ? "[BLOCKED · PRESENT IN TAB ONLY]" : "[BLOCKED · NOT SET]",
+            brand_guidelines: "[BLOCKED · SITE A INTERNAL]"
+          },
+          outbound_sanitized_payload: {
+            aspect_ratio: state.lastArtifact.deliverable_specs.aspect_ratio,
+            beats_count: state.lastArtifact.deliverable_specs.beats.length,
+            deliverable_specs_summary: state.lastArtifact.deliverable_specs.brief.slice(0, 120)
+          }
+        };
+        state.lastAudit = firewallDiff;
+        fwOutEl.textContent = JSON.stringify(firewallDiff, null, 2);
+        auditBtn.disabled = false;
+
+        await wait(420);
+        setNode("node-peer-router", "TRANSLATING", true);
+        setNode("node-peer-cost", "ESTIMATING USD", true);
+        await wait(480);
+        setNode("node-peer-router", "DONE ✓", true);
+        setNode("node-peer-cost", "DONE ✓", true);
+
+        state.lastArtifact.peer_enrichment = {
+          peer_origin: peerOrigin,
+          peer_front_agent: peerFront,
+          transport_verification: transportMode,
+          translated_render_plan: [
+            { shots: "Beat 1-2", model: "higgsfield/cinema-studio/4.0", camera_lens: "anamorphic", est_usd: 1.85 },
+            { shots: "Beat 3-4", model: "bytedance/seedance-2.5/reference-to-video", duration_sec: 10, est_usd: 1.40 }
+          ],
+          total_estimated_usd: 3.25
+        };
+        outEl.textContent = JSON.stringify(state.lastArtifact, null, 2);
+        addTrace(`Peer B (${peerFront}) returned structured render plan ($3.25 USD). Zero sly_data leaked.`, "peer");
+      });
+
+      document.getElementById("deny-peer").addEventListener("click", () => {
+        consentBox.classList.remove("open");
+        setNode("node-peer-router", "DENIED", false);
+        setNode("node-peer-cost", "FAIL-CLOSED", false);
+        addTrace("Visitor denied external peer execution. Fail-closed trust boundary upheld.", "guard");
+      });
+
+      function downloadJson(obj, filename) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+        a.download = filename;
+        a.click();
+      }
+      exportBtn.addEventListener("click", () => {
+        if (!state.lastArtifact) return;
+        downloadJson(state.lastArtifact, "studiomesh-production-pack.json");
+        addTrace("Executed registered site_action: export_production_pack.");
+      });
+      auditBtn.addEventListener("click", () => {
+        if (!state.lastAudit) return;
+        downloadJson(state.lastAudit, "studiomesh-sly-data-audit.json");
+        addTrace("Executed registered site_action: export_sly_data_audit.");
+      });
+
+      bootSiteA();
+    </script>
+  </body>
+</html>

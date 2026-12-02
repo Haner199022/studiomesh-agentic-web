@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "name": "creative-director-studio",
+    "version": "1.1.0",
+    "profile": "neuro-san-hocon-resolved-json",
+    "description": "Portable Neuro SAN multi-agent graph for creative direction, shot architecture, and claim auditing.",
+    "front_agent": "director_orchestrator"
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0.4,
+    "byok_override_allowed": true
+  },
+  "sly_data_policy": {
+    "default": "deny",
+    "internal_allow": ["client_budget_cap", "brand_guidelines", "deliverable_specs", "aspect_ratio"],
+    "cross_site_allow": ["deliverable_specs", "aspect_ratio"]
+  },
+  "tools": [
+    {
+      "name": "director_orchestrator",
+      "function": {
+        "description": "Front orchestrator delegating creative brief analysis, storyboard generation, compliance checks, and consented cross-origin peer invocation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "brief": { "type": "string" },
+            "aspect_ratio": { "type": "string", "enum": ["16:9", "9:16", "Dual 16:9 + 9:16"] }
+          },
+          "required": ["brief"]
+        }
+      },
+      "instructions": "Run brief_decoder -> storyboard_architect -> compliance_auditor. Halt before contacting peer://production_pricing_peer until explicit visitor consent is granted. Never leak client_budget_cap or visitor_byok_key.",
+      "tools": ["brief_decoder", "storyboard_architect", "compliance_auditor", "site_action:export_production_pack", "peer:production_pricing_peer"]
+    },
+    {
+      "name": "brief_decoder",
+      "function": {
+        "description": "Extracts hook, worked narrative example, and target audience from raw creative briefs.",
+        "parameters": { "type": "object", "properties": { "brief": { "type": "string" } }, "required": ["brief"] }
+      },
+      "instructions": "Return structured JSON with hook, protagonist, and claims."
+    },
+    {
+      "name": "storyboard_architect",
+      "function": {
+        "description": "Constructs a 4-beat timed visual shot list with explicit camera moves and lighting cues.",
+        "parameters": { "type": "object", "properties": { "claims": { "type": "array", "items": { "type": "string" } } }, "required": ["claims"] }
+      },
+      "instructions": "Generate concrete timed beats."
+    },
+    {
+      "name": "compliance_auditor",
+      "function": {
+        "description": "Checks factual accuracy, disclosures, and brand compliance prior to external dispatch.",
+        "parameters": { "type": "object", "properties": { "storyboard": { "type": "object" } }, "required": ["storyboard"] }
+      },
+      "instructions": "Verify mandatory disclosures and flag ungrounded claims."
+    }
+  ]
+}

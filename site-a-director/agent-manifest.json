@@ -1,0 +1,50 @@
+{
+  "spec_version": "0.3",
+  "profile": "worldwide-agentic-web-mvp",
+  "site_name": "StudioMesh Site A — Creative Director Agent Studio",
+  "origin_role": "caller",
+  "cors_enabled": true,
+  "default_inference": {
+    "mode": "sandbox_or_byok",
+    "recommended_router": "https://api.openai.com/v1",
+    "otari_compatible": true,
+    "allow_visitor_byok": true
+  },
+  "peer_policy": {
+    "require_explicit_user_consent": true,
+    "sly_data_default": "deny",
+    "allowed_peer_origins": [
+      "http://localhost:8091",
+      "http://127.0.0.1:8091",
+      "https://haner199022.github.io",
+      "https://peer.studiomesh.open"
+    ]
+  },
+  "site_actions": [
+    {
+      "name": "export_production_pack",
+      "purpose": "Download the validated multi-agent storyboard and peer cost breakdown as JSON.",
+      "effect_classification": "side_effect_local_download",
+      "requires_confirmation": false
+    },
+    {
+      "name": "export_sly_data_audit",
+      "purpose": "Export the cryptographic-style outbound firewall diff showing blocked vs shared sly_data fields.",
+      "effect_classification": "read_only",
+      "requires_confirmation": false
+    }
+  ],
+  "networks": [
+    {
+      "id": "creative-director-studio",
+      "name": "StudioMesh Creative Director Network",
+      "front_agent": "director_orchestrator",
+      "definition_url": "./networks/creative-director.json",
+      "format": "neuro-san-json",
+      "description": "Portable browser-executed Neuro SAN graph turning short creative briefs into timed storyboards and compliance audits.",
+      "peer_links": {
+        "production_pricing_peer": "http://localhost:8091/agent-manifest.json"
+      }
+    }
+  ]
+}

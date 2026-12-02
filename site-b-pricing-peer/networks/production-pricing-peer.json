@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "name": "production-pricing-peer",
+    "version": "1.1.0",
+    "origin_label": "http://localhost:8091",
+    "profile": "neuro-san-hocon-resolved-json",
+    "description": "Independent peer agent network mapping storyboards to multi-model video parameters and transparent USD cost estimates.",
+    "front_agent": "pipeline_router"
+  },
+  "sly_data_policy": {
+    "default": "deny",
+    "accepted_inbound_fields": ["deliverable_specs", "aspect_ratio"]
+  },
+  "tools": [
+    {
+      "name": "pipeline_router",
+      "function": {
+        "description": "Translates approved storyboard beats into Cinema Studio 4.0, Seedance 2.5, and Kling 3.0 parameter contracts and estimates USD render cost.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "beats_count": { "type": "integer" },
+            "aspect_ratio": { "type": "string" }
+          },
+          "required": ["beats_count"]
+        }
+      },
+      "instructions": "Never request or accept caller secrets. Return deterministic model contracts and transparent USD cost estimates.",
+      "tools": ["prompt_translator", "cost_estimator"]
+    },
+    {
+      "name": "prompt_translator",
+      "function": {
+        "description": "Emits camera_lens, camera_movement, lighting, and reference token parameters per shot.",
+        "parameters": { "type": "object", "properties": { "shot_summary": { "type": "string" } }, "required": ["shot_summary"] }
+      },
+      "instructions": "Output structured JSON video parameters."
+    },
+    {
+      "name": "cost_estimator",
+      "function": {
+        "description": "Computes itemized render USD estimate across keyframes and motion shots.",
+        "parameters": { "type": "object", "properties": { "beats_count": { "type": "integer" } }, "required": ["beats_count"] }
+      },
+      "instructions": "Return itemized USD cost breakdown."
+    }
+  ]
+}

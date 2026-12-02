@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudioMesh Site B — Independent Peer Agent Site (Origin :8091)</title>
+    <style>
+      :root { --bg: #09090b; --card: #141418; --ink: #fafafa; --muted: #a1a1aa; --violet: #818cf8; --emerald: #34d399; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 48px 32px; line-height: 1.6; }
+      .wrap { max-width: 920px; margin: 0 auto; }
+      .pill { display: inline-block; font-family: monospace; font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(129,140,248,0.16); color: var(--violet); margin-bottom: 16px; }
+      h1 { font-size: 36px; letter-spacing: -0.03em; margin-bottom: 12px; }
+      p { color: var(--muted); margin-bottom: 24px; }
+      .card { background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+      a.btn { color: #fff; text-decoration: none; font-family: monospace; font-size: 13px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); }
+      pre { background: #000; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 12.5px; color: #d4d4d8; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="pill">ORIGIN B · INDEPENDENT PEER AGENT PUBLISHER (CORS: *)</div>
+      <h1>StudioMesh Peer Pricing &amp; Video Pipeline Site</h1>
+      <p>
+        This is an independent Worldwide Agentic Web (MVP 0.3) peer origin. When a visitor on <strong>Site A (Origin :8090)</strong> grants explicit consent, Site A's browser runtime fetches <code>/agent-manifest.json</code> and <code>/networks/production-pricing-peer.json</code> from this origin over CORS and executes them client-side under a deny-by-default <code>sly_data</code> boundary.
+      </p>
+      <div class="row">
+        <a class="btn" href="./agent-manifest.json" target="_blank">Inspect Peer agent-manifest.json ↗</a>
+        <a class="btn" href="./networks/production-pricing-peer.json" target="_blank">Inspect Peer Neuro SAN Network ↗</a>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px; color: var(--emerald);">Live Published Manifest</h3>
+        <pre id="manifest-view">Loading ./agent-manifest.json ...</pre>
+      </div>
+    </div>
+    <script>
+      fetch("./agent-manifest.json")
+        .then((r) => r.json())
+        .then((d) => { document.getElementById("manifest-view").textContent = JSON.stringify(d, null, 2); })
+        .catch((e) => { document.getElementById("manifest-view").textContent = "Serve over HTTP (python3 run_dual_origin.py) to inspect live CORS headers: " + e.message; });
+    </script>
+  </body>
+</html>
